@@ -1,0 +1,14 @@
+Put these 10 photos here (exact names, lowercase, .jpg):
+
+hero.jpg      -> Home, Cake, Letter
+together.jpg  -> Letter, Surprises
+photo1.jpg    -> Story, Gallery, Memory Match
+photo2.jpg    -> Story, Gallery, Memory Match
+photo3.jpg    -> Story, Gallery, Memory Match
+photo4.jpg    -> Story, Gallery, Memory Match
+photo5.jpg    -> Gallery, Memory Match
+photo6.jpg    -> Gallery, Memory Match
+photo7.jpg    -> Gallery
+photo8.jpg    -> Gallery
+
+Keep each under ~400 KB. See README.md for details.
