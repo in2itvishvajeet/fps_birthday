@@ -147,26 +147,80 @@
     toast(nx[1]);
   });
 
-  const audio = new Audio();
+  /* ---------- Music: 2 tracks ----------
+     Home + Cake      -> audio/birthday.mp3 (Happy Birthday). If this file is missing, a built-in
+                         Happy Birthday tune is played instead, so it always works.
+     All other pages  -> C.music.file (audio/music.mp3)                                        */
+  const BDAY_FILE = 'audio/birthday.mp3';
+  const group = (page === 'home' || page === 'cake') ? 'bday' : 'main';
+
+  function synthBirthday() {                         // built-in "Happy Birthday" melody (no file needed)
+    const N = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+    const tune = [['G4', .75], ['G4', .25], ['A4', 1], ['G4', 1], ['C5', 1], ['B4', 2],
+      ['G4', .75], ['G4', .25], ['A4', 1], ['G4', 1], ['D5', 1], ['C5', 2],
+      ['G4', .75], ['G4', .25], ['G5', 1], ['E5', 1], ['C5', 1], ['B4', 1], ['A4', 2],
+      ['F5', .75], ['F5', .25], ['E5', 1], ['C5', 1], ['D5', 1], ['C5', 2]];
+    const beat = .5, total = tune.reduce((a, n) => a + n[1], 0) * beat + 1.5;
+    let ac = null, timer = null, t0 = 0;
+    function schedule() {
+      let at = ac.currentTime + .05;
+      tune.forEach(([n, d]) => {
+        const len = d * beat, o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'triangle'; o.frequency.value = N[n];
+        g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.22, at + .03);
+        g.gain.exponentialRampToValueAtTime(.001, at + len * .95);
+        o.connect(g).connect(ac.destination); o.start(at); o.stop(at + len);
+        at += len;
+      });
+      timer = setTimeout(schedule, total * 1000);
+    }
+    return {
+      loop: true, error: false, _synth: true,
+      get paused() { return !ac; },
+      get currentTime() { return ac ? ac.currentTime - t0 : 0; },
+      set currentTime(v) { },
+      addEventListener() { },
+      play() {
+        if (ac) return Promise.resolve();
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return Promise.reject();
+        ac = new AC(); t0 = ac.currentTime;
+        const ok = Promise.race([ac.resume(), new Promise(r => setTimeout(r, 400))]).then(() => {
+          if (!ac || ac.state !== 'running') throw new Error('blocked');
+          schedule();
+        });
+        return ok.catch(e => { this.pause(); throw e; });
+      },
+      pause() { clearTimeout(timer); if (ac) { try { ac.close(); } catch (e) { } ac = null; } }
+    };
+  }
+
+  let audio = new Audio();
   audio.loop = true; audio.preload = 'auto';
+  const TKEY = 'musicT_' + group;
   const music = {
     start() { sess.set('music', true); audio.play().then(sync).catch(() => { }); },
     stop() { sess.set('music', false); audio.pause(); sync(); }
   };
   function sync() { mBtn.classList.toggle('on', !audio.paused); }
-  audio.addEventListener('error', () => { mBtn.hidden = true; });
-  audio.addEventListener('canplay', () => {
-    mBtn.hidden = false;
-    const saved = sess.get('musicT', 0); if (saved && audio.currentTime < 1) { try { audio.currentTime = saved; } catch (e) { } }
+  function resumeIfWanted() {
     if (sess.get('music', false) && audio.paused) {
       audio.play().then(sync).catch(() => {
         document.addEventListener('pointerdown', () => { if (sess.get('music', false)) audio.play().then(sync).catch(() => { }); }, { once: true });
       });
     }
-  }, { once: true });
-  audio.src = C.music.file;
+  }
+  function onReady() {
+    mBtn.hidden = false;
+    const saved = sess.get(TKEY, 0); if (saved && audio.currentTime < 1) { try { audio.currentTime = saved; } catch (e) { } }
+    resumeIfWanted();
+  }
+  function useSynth() { audio = synthBirthday(); onReady(); }
+  audio.addEventListener('canplay', onReady, { once: true });
+  audio.addEventListener('error', () => { if (group === 'bday') useSynth(); else mBtn.hidden = true; });
+  audio.src = group === 'bday' ? BDAY_FILE : C.music.file;
   mBtn.addEventListener('click', () => audio.paused ? music.start() : music.stop());
-  addEventListener('pagehide', () => sess.set('musicT', audio.currentTime || 0));
+  addEventListener('pagehide', () => sess.set(TKEY, audio._synth ? 0 : (audio.currentTime || 0)));
 
   window.HB = { C, $, $$, esc, rep, t, rnd, pick, shuffle, store, sess, img, imgFail, toast, confetti, tabs, finish, music, page };
 })();

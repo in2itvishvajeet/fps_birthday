@@ -12,3 +12,4 @@ photo7.jpg    -> Gallery
 photo8.jpg    -> Gallery
 
 Keep each under ~400 KB. See README.md for details.
+ 

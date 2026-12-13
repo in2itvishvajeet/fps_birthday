@@ -1,6 +1,20 @@
 (function () {
   const { C, $, $$, t, rep, img, pick, rnd, confetti, toast, store, tabs, finish } = HB;
   const app = $('#app');
+
+  /* 🧪 OWNER MODE: reset button shows only on YOUR devices (no permission needed).
+     - automatically on localhost / same-wifi test addresses
+     - on your phone, open  surprises.html?owner=1  once (turn off with ?owner=0)  */
+  if (/[?&]owner=1/.test(location.search)) store.set('owner', true);
+  if (/[?&]owner=0/.test(location.search)) store.set('owner', false);
+  const isOwner = store.get('owner', false) || /^(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
+
+  /* 🧹 RESET after testing: open  surprises.html?reset=1  (clears coupons + tasks on THIS browser only) */
+  if (/[?&]reset=/.test(location.search)) {
+    store.set('coupons', []); store.set('tasks', []);
+    history.replaceState(null, '', location.pathname + '#coupons');
+    setTimeout(() => toast('Reset ho gaya ✅ coupons & tasks fresh hain'), 400);
+  }
   app.innerHTML = `<h1 class="script center">Surprises 🎁</h1><p class="center muted">Yahan kuch cheezein sirf tumhare liye hain</p><div id="s"></div>`;
 
   /* ============ Will you...? (No button runs away) ============ */
@@ -88,6 +102,10 @@
     panel.innerHTML = `<p class="center muted">Ye sab tumhare liye valid hain — jab chaho redeem karo 🎟️</p>` + C.coupons.map((c, i) => `
       <div class="card coupon ${used.includes(i) ? 'used' : ''}" data-i="${i}"><div class="ce">${c.emoji}</div>
         <div><h3>${t(c.title)}</h3><p>${t(c.text)}</p><button class="btn small" ${used.includes(i) ? 'disabled' : ''}>${used.includes(i) ? 'Redeemed ✔' : 'Redeem 🎟️'}</button></div></div>`).join('');
+    if (isOwner) {
+      panel.insertAdjacentHTML('beforeend', `<div class="center" style="margin-top:16px"><button class="btn ghost small" id="rst">🧹 Reset coupons & tasks (only you see this)</button></div>`);
+      $('#rst', panel).onclick = () => { store.set('coupons', []); store.set('tasks', []); toast('Reset ho gaya ✅'); coupons(panel); };
+    }
     $$('.coupon', panel).forEach(el => {
       const b = $('button', el);
       b.onclick = () => {

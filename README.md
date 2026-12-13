@@ -65,3 +65,14 @@ Open http://localhost:8000 (on phone: use your PC's IP on the same Wi-Fi).
 3. After about a minute your link is `https://<username>.github.io/<repo-name>/`. Send it to her 💌
 
 Tip: make the repo name something non-obvious, and open the link on your own phone first.
+
+
+## 🎵 Music (2 tracks)
+- `audio/birthday.mp3` plays on **Home + Cake** (if missing, a built-in Happy Birthday tune plays).
+- `audio/music.mp3` plays on **all other pages**.
+
+## 🔒 Photo lock
+`photo8` is locked in Memories → Gallery. Password is set at the top of `js/memories.js` (`LOCK`).
+
+## 🧹 Reset after testing
+Open `surprises.html?reset=1` on the device you tested on. It clears coupons and tasks. A reset button also shows on the Coupons tab on localhost or after opening `surprises.html?owner=1` once.

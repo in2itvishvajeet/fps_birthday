@@ -11,15 +11,15 @@
       <div class="layer l-top"></div><div class="layer l-mid"></div><div class="layer l-bot"></div><div class="plate"></div>
     </div>
     <div class="btnrow">
-      <button class="btn" id="blow">💨 Phoonk maaro</button>
-      <button class="btn ghost" id="mic">🎤 Mic se phoonko</button>
-      <button class="btn ghost" id="relight">🔥 Dobara jalao</button>
+      <button class="btn" id="blow">💨 blow out </button>
+      <button class="btn ghost" id="mic">🎤 blow out via mic </button>
+      
     </div>
     <div class="card center after" id="after" hidden>
       <div class="avatar-wrap"><div class="ring"></div>${img(C.images.hero, C.herName, 'avatar')}</div>
       <h2 class="script">Happy Birthday! 🎉</h2>
       <p style="font-weight:600">${t(K.finalMessage)}</p>
-      <a class="btn" href="memories.html">Hamari yaadein dekho 📸</a>
+      <a class="btn" href="memories.html">Relive Our Love Story  📸</a>
     </div>`;
 
   const candles = $$('.candle'), after = $('#after');
