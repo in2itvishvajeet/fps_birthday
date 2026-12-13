@@ -115,18 +115,18 @@ timeline: [
     hint: "Envelope ko tap karo 💖",
     heading: "Meri sizuka ,{her},",
   paragraphs: [
-    "Aaj aapka birthday hai, and I just want to tell you how special you are to me. Kabhi kabhi sochta hoon ki meri life mein aapka aana kitni beautiful baat hai. I never imagined ki koi insaan meri life mein aakar itni saari cheezein badal sakta hai. Aap sirf meri life partner nahi, balki meri happiness, mera sukoon aur meri favourite person ho. ❤️",
+    "happy birthday monika, Kabhi kabhi sochta hoon ki meri life mein aapka aana kitni jaruri tha. I never imagined ki koi insaan meri life mein aakar itni saari cheezein badal sakta hai. Aap sirf meri life partner nahi, balki meri happiness, mera sukoon aur meri favourite person ho. ❤️",
 
     "You know what? You are the only medicine to my overthinking. Jab mera mind unnecessary cheezon mein uljha hota hai, aapse baat karke sab kuch better lagne lagta hai. Aapki ek smile, ek message ya bas aapka saath mere liye kaafi hota hai. I love the way you care for me, understand me and make even ordinary days feel special. 🥹💕",
 
-    "I know ki hum dono ke har decision ke peeche kuch na kuch reason tha. And honestly, I believe ki aapke liye gaye decisions bhi is relationship ko aur strong aur better banane ke liye zaroori the. Maybe har decision us waqt easy nahi raha hoga, but I want you to know ki please kabhi bhi unhe lekar regret mat karna. I don't want either of us to look back and feel bad about the choices we made. Jo bhi hua, usse seekhkar let's make our bond even stronger. I want us to keep understanding each other, supporting each other and choosing each other, no matter what. ❤️",
+    "I know ki hum dono ke har decision ke peeche kuch na kuch reason tha. And honestly, I believe ki aapke liye gaye decisions bhi is relationship ko aur strong aur better banane ke liye zaroori the. Maybe har decision us waqt easy nahi raha hoga, but I want you to know ki please kabhi bhi unhe lekar regret mat karna.  I want us to keep understanding each other, supporting each other and choosing each other, no matter what. ❤️",
 
     "I don't promise ki life hamesha perfect hogi, but I promise ki har situation mein aapka saath duga . I want to make countless memories with you, celebrate every little happiness, fight over silly things, make up, laugh together and grow old together. Bas ek wish hai ki humari story mein pyaar, trust aur understanding hamesha bani rahe. 💍",
 
-    "Happy Birthday, meri Moni! Thank you for being you, for coming into my life and for making it so much more beautiful. I hope aapki life ki har khushi aapko mile, because you deserve all the happiness in this world. I love you, aaj bhi, kal bhi aur hamesha. 💖"
+    "again a very Happy Birthday, Moni! Thank you for being you, for coming into my life and for making it so much more beautiful. I hope aapki life ki har khushi aapko mile, because you deserve all the happiness in this world. I love you, aaj bhi, kal bhi aur hamesha. 💖"
  
   ],
-    signoff: "Your Love,"
+    signoff: ""
   },
 
 
